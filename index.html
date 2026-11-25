@@ -1,0 +1,410 @@
+<title>388 Pueblos · el mundo online de los 388 pueblos de Extremadura</title>
+<meta name="description" content="388 Pueblos es un mundo online, abierto y gratuito, con los 388 municipios de Extremadura construidos con datos reales. Proyecto de código abierto. Empezamos por Guareña: apúntate y juega.">
+<meta name="theme-color" content="#070a14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="388 Pueblos">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="388 Pueblos · el mundo online de los 388 pueblos de Extremadura">
+<meta property="og:description" content="Abierto, gratuito y de código abierto. Empezamos por Guareña: apúntate y entra en la beta.">
+<meta property="og:image" content="assets/logo/og-388pueblos.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="388 pueblos de Extremadura">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
+<link rel="preload" href="data/guarena.json" as="fetch" crossorigin>
+<link rel="preload" href="data/municipios.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.8/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.8/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.2.8/400-italic.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/juego.css">
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="inner">
+    <div class="count"><span id="ld-n">000</span><small>/388</small></div>
+    <div class="name" id="ld-name">Guareña</div>
+    <div class="bar"><i id="ld-bar"></i></div>
+    <div class="status mono" id="ld-status">Cargando gemelo digital</div>
+  </div>
+</div>
+
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="wlabels" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#inicio" aria-label="388 Pueblos, inicio"><img src="assets/logo/logo-388.svg" alt="388 Pueblos" width="68" height="36"></a>
+  <nav aria-label="Secciones">
+    <ul>
+      <li><a href="#vuelo">El proyecto</a></li>
+      <li><a href="#origen">Origen</a></li>
+      <li><a href="#mundo">El mundo</a></li>
+      <li><a href="#los388">Los 388</a></li>
+      <li><a href="#ayuntamientos">Ayuntamientos</a></li>
+      <li><a href="#unete">Lista de espera</a></li>
+      <li><a href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a></li>
+    </ul>
+  </nav>
+  <a class="btn primary" href="guarena.html?jugar">Jugar <span class="arr" aria-hidden="true">→</span></a>
+</header>
+
+<div class="hud mono" aria-hidden="true">
+  <div class="coord" id="hud-coord"><span><b>06060</b> Guareña</span><span>38.859°N 6.103°W</span><span>285 msnm</span><span>UTM 29N</span></div>
+</div>
+<div class="hud-r mono" aria-hidden="true"><span id="hud-sec">Pueblo 001/388</span><span class="hbar"><i id="hud-bar"></i></span></div>
+
+<main>
+  <!-- PORTADA -->
+  <section id="inicio" class="hero night" aria-labelledby="t-hero">
+    <div class="hero-tag mono"><span class="big num">001<small>/388</small></span><span>Primer pueblo en el mundo</span><span>Guareña · Badajoz</span></div>
+    <h1 id="t-hero" class="display"><span class="line"><span>388</span></span><span class="line"><span>Pueblos<span class="serif"> de Extremadura</span></span></span></h1>
+    <div class="sub">
+      <p>Un mundo online, abierto y gratuito, con los 388 municipios de Extremadura para conocerlos, jugar y encontrarse. Empezamos por Guareña.</p>
+      <div class="ctas">
+        <a class="btn primary" href="guarena.html?jugar">Jugar en Guareña <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="#los388">Ver los 388</a>
+        <span class="beta mono"><i></i>Beta en pruebas · lista de espera · código abierto</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VUELO: de la plaza a la región -->
+  <section id="vuelo" class="flight night" aria-label="De Guareña a los 388 pueblos">
+    <div class="stick">
+      <article class="step" data-from="0.07" data-to="0.27">
+        <span class="kicker">Pueblo 001 · Guareña</span>
+        <h2>Esto es Guareña, edificio a edificio.</h2>
+        <p>Cada volumen que ves sale del Catastro, con su huella y su número real de plantas. Sobre la torre de Santa María, como en tantos campanarios extremeños, anidan las cigüeñas.</p>
+        <div class="meta mono"><span><b id="n-parts">7.985</b> volúmenes</span><span><b>6.665</b> vecinos</span><span>Fuente <b>Catastro</b></span></div>
+      </article>
+      <article class="step right" data-from="0.29" data-to="0.47">
+        <span class="kicker">Escala 1:10.000</span>
+        <h2>Desde arriba, un pueblo es una forma de vivir.</h2>
+        <p>Calles estrechas para guardar la sombra, patios, corrales y, alrededor, el mosaico de las Vegas Altas del Guadiana: olivar en marco, viña, cereal y regadío.</p>
+        <div class="meta mono"><span>Comarca <b>Vegas Altas</b></span><span>Término <b>283 km²</b></span></div>
+      </article>
+      <article class="step" data-from="0.5" data-to="0.68">
+        <span class="kicker">Escala 1:500.000</span>
+        <h2>Guareña es uno de 388.</h2>
+        <p>Al lado están Don Benito, Villanueva de la Serena, Valdetorres, Cristina o Manchita. Cada uno tiene su torre, su fiesta, sus apodos y su manera de hablar.</p>
+        <div class="meta mono"><span>Badajoz <b>165</b></span><span>Cáceres <b>223</b></span></div>
+      </article>
+      <article class="step final" data-from="0.75" data-to="1.01">
+        <span class="kicker">Extremadura · Padrón INE 2025</span>
+        <h2>388 pueblos. Una luz por cada uno.</h2>
+        <div class="stats">
+          <div><strong class="num" data-count="388">388</strong><span>municipios, todos levantados ya en 3D</span><small>165 Badajoz · 223 Cáceres</small></div>
+          <div><strong class="num" data-count="1051638">1.051.638</strong><span>habitantes</span><small>INE, 1 de enero de 2025</small></div>
+          <div><strong class="num s" data-count="222">222</strong><span>pueblos con menos de 1.000 vecinos</span><small>125 por debajo de 500</small></div>
+          <div><strong class="num s" data-count="335">335</strong><span>tienen hoy menos habitantes que en 2001</span><small>o que en su primer padrón</small></div>
+        </div>
+      </article>
+      <a class="skip mono btn" href="#los388">Saltar al mapa de los 388 ↓</a>
+    </div>
+  </section>
+
+  <!-- MANIFIESTO -->
+  <section id="manifiesto" class="manifesto night" aria-labelledby="t-man">
+    <span class="kicker" id="t-man">Por qué existe 388 Pueblos</span>
+    <p class="statement" data-words>Cuando un pueblo se vacía no solo se van sus vecinos. Se van sus fiestas, sus apodos, sus juegos de calle y su forma de nombrar las cosas. Nosotros construimos una copia viva de cada uno, <span class="serif">para que se pueda visitar, jugar y habitar desde cualquier lugar del mundo.</span></p>
+    <div class="pillars">
+      <div><h3>Conocer</h3><p>Iglesias, plazas, ermitas y calles reconstruidas con datos públicos y fotografía. La memoria del pueblo contada por su gente.</p></div>
+      <div><h3>Jugar</h3><p>Misiones, fiestas en directo, retos entre pueblos vecinos y un pasaporte que se sella pueblo a pueblo.</p></div>
+      <div><h3>Encontrarse</h3><p>Un lugar abierto para jóvenes de aquí y para quienes se fueron: amigos, primos, nietos y curiosos de cualquier parte.</p></div>
+    </div>
+  </section>
+
+  <!-- ORIGEN -->
+  <section id="origen" class="origin day zocalo" aria-labelledby="t-origen">
+    <figure class="plano" style="margin:0">
+      <canvas id="plano" width="900" height="900" aria-label="Plano de Guareña dibujado con las huellas de sus edificios"></canvas>
+      <figcaption class="mono"><span>Guareña · huella edificada</span><span>Catastro INSPIRE</span></figcaption>
+    </figure>
+    <div class="txt">
+      <span class="kicker">El origen · Guareña, Badajoz</span>
+      <h2 id="t-origen" class="h2">Todo empieza en un pueblo de las <span class="serif">Vegas Altas.</span></h2>
+      <p>388 Pueblos es la idea de Ana Pérez Toledo, emprendedora de Guareña. Su generación pasa horas en mundos digitales que no tienen nada que ver con su sitio. Ella se preguntó por qué uno de esos mundos no podía ser su propio pueblo.</p>
+      <p>De ahí nace el proyecto: recrear con rigor la realidad y la idiosincrasia de los pueblos extremeños en un universo digital abierto. Que no queden en el olvido, que sirvan para pensar mejor su urbanismo y que cualquiera, viva donde viva, pueda entrar, jugar y quedarse.</p>
+      <blockquote class="quote">
+        <p>“No quiero que mi pueblo sea solo un recuerdo. Quiero que sea un sitio al que se pueda volver desde cualquier parte.”</p>
+        <cite class="mono">Ana Pérez Toledo · fundadora</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- EL MUNDO: capas -->
+  <section id="mundo" class="layers" aria-labelledby="t-mundo">
+    <div class="stick">
+      <header>
+        <div><span class="kicker">El mundo · cuatro capas</span><h2 id="t-mundo" class="h2">Un pueblo de verdad, por dentro y por fuera.</h2></div>
+        <p>Cada municipio se construye en capas: primero el dato, encima el juego, alrededor la gente y, al final, las decisiones.</p>
+      </header>
+      <div class="track" id="track">
+        <article class="layer">
+          <div class="lvl mono"><span>Capa <b>1</b> de 4</span><span>Datos abiertos</span></div>
+          <h3>Gemelo <span class="serif">digital</span></h3>
+          <p>El pueblo tal y como es. Volumetría del Catastro, relieve LiDAR del IGN y fotogrametría de fachadas, iglesias y rincones. Medible y actualizable.</p>
+          <ul><li>Edificios<b>1:1 desde el Catastro</b></li><li>Relieve<b>LiDAR PNOA</b></li><li>Patrimonio<b>Fotogrametría</b></li></ul>
+        </article>
+        <article class="layer">
+          <div class="lvl mono"><span>Capa <b>2</b> de 4</span><span>Juego</span></div>
+          <h3>Mundo <span class="serif">jugable</span></h3>
+          <p>Un sitio donde pasan cosas. Se entra desde el navegador o el móvil, sin instalar nada. Misiones, minijuegos, eventos y un calendario de fiestas en directo.</p>
+          <ul><li>Acceso<b>Navegador y móvil</b></li><li>Sesiones<b>Multijugador</b></li><li>Contenido<b>Por pueblo</b></li></ul>
+        </article>
+        <article class="layer">
+          <div class="lvl mono"><span>Capa <b>3</b> de 4</span><span>Comunidad</span></div>
+          <h3>Gente de aquí <span class="serif">y de fuera</span></h3>
+          <p>Jóvenes del pueblo, extremeños que viven fuera y jugadores de cualquier país. Avatares, grupos por pueblo, chat moderado y espacios seguros para menores.</p>
+          <ul><li>Grupos<b>Uno por pueblo</b></li><li>Moderación<b>Activa</b></li><li>Menores<b>Consentimiento +14</b></li></ul>
+        </article>
+        <article class="layer">
+          <div class="lvl mono"><span>Capa <b>4</b> de 4</span><span>Urbanismo</span></div>
+          <h3>Laboratorio <span class="serif">urbano</span></h3>
+          <p>Probar antes de construir. Simular una peatonalización, la sombra de un arbolado, un mercado o la rehabilitación de una casa, y preguntar a los vecinos antes de decidir.</p>
+          <ul><li>Simulación<b>Sombra y usos</b></li><li>Participación<b>Votaciones</b></li><li>Para<b>Ayuntamientos</b></li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO SE JUEGA -->
+  <section id="juego" class="play" aria-labelledby="t-juego">
+    <header>
+      <span class="kicker">Cómo se juega</span>
+      <h2 id="t-juego" class="h2">Lo de siempre en un pueblo, ahora también online.</h2>
+    </header>
+    <div class="cards">
+      <article class="card"><div class="top mono"><span class="tag">Ya disponible</span><svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="7" width="38" height="42" rx="3"/><circle cx="28" cy="26" r="9"/><path d="M19 41h18"/></svg></div><h3>Pasaporte de los 388</h3><p>Cada pueblo que visitas te sella el pasaporte. Cuando vayas de verdad, también en su plaza. Coleccionar Extremadura entera es el reto largo.</p></article>
+      <article class="card"><div class="top mono"><span>En directo</span><svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M28 6v8M28 42v8M6 28h8M42 28h8M12 12l6 6M38 38l6 6M44 12l-6 6M18 38l-6 6"/><circle cx="28" cy="28" r="7"/></svg></div><h3>Fiestas a la vez</h3><p>Cuando el pueblo está en fiestas, el mundo también. Verbena, procesión o romería vividas online por quien no puede ir.</p></article>
+      <article class="card"><div class="top mono"><span>Historias</span><svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 10h22l14 14v22H10z"/><path d="M32 10v14h14M17 32h22M17 39h15"/></svg></div><h3>Leyendas y misiones</h3><p>Misiones escritas con los mayores de cada pueblo: oficios, apodos, leyendas y lugares que ya no salen en ningún mapa.</p></article>
+      <article class="card"><div class="top mono"><span>Competición</span><svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 8h20v10a10 10 0 0 1-20 0zM18 12H9c0 7 4 11 9 11M38 12h9c0 7-4 11-9 11M28 28v10M19 48h18M22 38h12v10H22z"/></svg></div><h3>Liga de pueblos</h3><p>El pique sano de siempre entre pueblos vecinos, con retos semanales y clasificación por comarcas.</p></article>
+      <article class="card"><div class="top mono"><span class="tag">Ya disponible</span><svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 46V24l20-14 20 14v22z"/><path d="M22 46V32h12v14M8 24h40"/></svg></div><h3>Juega en Guareña</h3><p>Pulses jugar o pasear donde sea, entras en Guareña: sus calles reales, la iglesia de Santa María por fuera y por dentro, sus vecinos y coches que puedes conducir. Las misiones llegan con la beta, y el resto de pueblos se irán sumando.</p></article>
+      <article class="card"><div class="top mono"><span class="tag">Ya disponible</span><svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="28" cy="28" r="20"/><circle cx="28" cy="28" r="3" fill="currentColor"/><path d="M28 4v8M28 44v8M4 28h8M44 28h8"/></svg></div><h3>Despierta tu pueblo</h3><p>Vota qué pueblo se modela después. Los votos se llevan a cada ayuntamiento como prueba de que hay gente esperando.</p></article>
+    </div>
+  </section>
+
+  <!-- ABIERTO Y GRATIS -->
+  <section id="abierto" class="open" aria-labelledby="t-abierto">
+    <header>
+      <span class="kicker">Abierto y gratis</span>
+      <h2 id="t-abierto" class="h2">Los 388 pueblos, <span class="serif">abiertos a todo el mundo.</span></h2>
+      <p>388 Pueblos es un proyecto de código abierto. <strong>Por ahora, todo es gratis.</strong> Entrar en los pueblos y estar con otras personas lo será siempre.</p>
+    </header>
+    <div class="opens">
+      <article><span class="mono">Gratis, siempre</span><h3>Entrar no cuesta nada</h3><p>El acceso a los 388 pueblos y la convivencia con otras personas dentro de ellos son y serán completamente gratuitos. Muchas actividades y juegos, también.</p></article>
+      <article><span class="mono">Hoy, todo gratis</span><h3>Y mañana, sin muros</h3><p>Ahora mismo no se paga nada. Más adelante podrá haber algún servicio o juego de pago dentro de un pueblo, siempre junto a muchos gratuitos y sin cerrar la puerta a nadie. Lo sostienen los ayuntamientos que deciden despertar su pueblo.</p></article>
+      <article class="feat"><span class="mono">Código abierto · MIT y CC BY-SA</span><h3>Mejora tu propio pueblo</h3><p>El código y los pueblos son abiertos. Cualquiera puede proponer mejoras y editar su pueblo: sus calles, sus lugares, sus historias y sus fiestas.</p><a class="btn" href="https://github.com/nestorguerra/388-pueblos" target="_blank" rel="noopener">Ver el código en GitHub <span aria-hidden="true">↗</span></a></article>
+    </div>
+  </section>
+
+  <!-- LOS 388 -->
+  <section id="los388" class="mapsec night" aria-labelledby="t-388">
+    <div class="stick">
+      <div class="panel" data-lenis-prevent>
+        <div class="box">
+          <span class="kicker">Los 388 · mapa vivo</span>
+          <h2 id="t-388">Un pueblo despierto. <span class="serif">387 por despertar.</span></h2>
+          <div class="awake mono"><span><b class="on num" id="c-awake">1</b> despierto</span><span><b class="num" id="c-sleep">388</b> levantados</span><span><b class="num" id="c-votes">0</b> votos</span><span class="cl" hidden><b class="num" id="c-list">0</b> apuntados</span></div>
+          <p class="muted" style="margin:0">Los 388 ya tienen su gemelo automático con los edificios del Catastro. Toca cualquiera y entra en su gemelo.</p>
+          <div class="search">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+            <label class="sr" for="q">Busca tu pueblo</label>
+            <input id="q" type="text" autocomplete="off" placeholder="Busca tu pueblo" aria-controls="sugg">
+            <ul class="sugg" id="sugg" role="listbox" hidden></ul>
+          </div>
+          <div class="chips"><button class="chip" type="button" id="rnd">Pueblo al azar</button><button class="chip" type="button" id="home">Ir a Guareña</button><button class="chip" type="button" id="all">Vista general</button></div>
+        </div>
+        <div class="box">
+          <div class="field"><span class="lab">Altura y color según</span>
+            <div class="chips" role="group" aria-label="Variable del mapa">
+              <button class="chip" type="button" data-mode="pop" aria-pressed="true">Habitantes</button>
+              <button class="chip" type="button" data-mode="loss" aria-pressed="false">Cambio 2001–2025</button>
+              <button class="chip" type="button" data-mode="alt" aria-pressed="false">Altitud</button>
+              <button class="chip" type="button" data-mode="votes" aria-pressed="false">Votos</button>
+            </div>
+          </div>
+          <div class="legend"><div class="ramp" id="ramp"></div><div class="ends mono"><span id="lg-a">80 hab.</span><span id="lg-b">150.000 hab.</span></div></div>
+          <div class="field"><span class="lab">Destacar</span>
+            <div class="chips" role="group" aria-label="Filtro">
+              <button class="chip" type="button" data-filter="all" aria-pressed="true">Todos</button>
+              <button class="chip" type="button" data-filter="1000" aria-pressed="false">&lt; 1.000 hab.</button>
+              <button class="chip" type="button" data-filter="500" aria-pressed="false">&lt; 500 hab.</button>
+              <button class="chip" type="button" data-filter="loss" aria-pressed="false">Pierden población</button>
+            </div>
+          </div>
+          <p class="muted" id="f-count">388 pueblos destacados</p>
+        </div>
+        <div class="box rankbox">
+          <span class="lab mono" style="color:var(--niebla)">Más votados para despertar</span>
+          <div class="rank"><ol id="rank"><li><span class="muted">Aún no hay votos. El primero puede ser el tuyo.</span></li></ol></div>
+        </div>
+      </div>
+      <aside class="sheet" id="sheet" hidden aria-live="polite">
+        <button class="x" type="button" id="sheet-x" aria-label="Cerrar ficha">×</button>
+        <span class="status" id="s-status"><i></i><span>Por despertar</span></span>
+        <h3 id="s-name">Guareña</h3>
+        <div class="mono" style="color:var(--niebla)" id="s-meta">06060 · Badajoz</div>
+        <div class="grid">
+          <div><b id="s-pop">6.665</b><span>Habitantes 2025</span></div>
+          <div><b id="s-chg">−10,4 %</b><span>Desde 2001</span></div>
+          <div><b id="s-alt">285 m</b><span>Altitud</span></div>
+          <div><b id="s-area">283 km²</b><span>Término</span></div>
+        </div>
+        <div class="queue" id="s-queue" hidden></div>
+        <p class="note" id="s-note"></p>
+        <div class="chips" id="s-actions"></div>
+      </aside>
+      <div class="tip" id="tip" role="tooltip"></div>
+    </div>
+  </section>
+
+  <!-- NOMBRES -->
+  <section class="names" aria-labelledby="t-names">
+    <header><div><span class="kicker">Los nombres</span><h2 id="t-names" class="h2" style="margin-top:.8rem">Cada nombre, un pueblo entero.</h2></div><p>Toca cualquiera para verlo en el mapa. Están todos, de Abadía a Zorita.</p></header>
+    <div class="rows" id="rows"></div>
+    <ul class="sr" id="names-list"></ul>
+  </section>
+
+  <!-- HOJA DE RUTA -->
+  <section id="ruta" class="route day zocalo" aria-labelledby="t-ruta">
+    <header>
+      <div><span class="kicker">Hoja de ruta</span><h2 id="t-ruta" class="h2" style="margin-top:.8rem">De un pueblo a los 388.</h2></div>
+      <p>Primero demostrar que funciona en Guareña y reunir una comunidad real. Con jugadores dentro, ir pueblo a pueblo con los ayuntamientos que quieran sumarse.</p>
+    </header>
+    <div class="phases" id="phases">
+      <span class="prog" id="ph-prog"></span>
+      <div class="phase now"><span class="n">0</span><span class="when mono">Oct – dic 2026 · ahora</span><h3>Semilla</h3><ul><li>Esta web, el mapa de los 388 y los votos</li><li>Los 388 levantados en automático desde el Catastro</li><li>Beta de Guareña con lista de espera y pasaporte de sellos</li><li>Proyecto de código abierto, desde el primer día</li><li>Prueba con alumnado del IES Eugenio Frutos</li></ul></div>
+      <div class="phase"><span class="n">1</span><span class="when mono">Feb – abr 2027</span><h3>Guareña jugable</h3><ul><li>Beta pública en Carnaval</li><li>Plaza, Santa María y primeras misiones</li><li>Primer evento en directo</li><li>Objetivo: 1.000 jugadores</li></ul></div>
+      <div class="phase"><span class="n">2</span><span class="when mono">May 2027 – 2028</span><h3>Las Vegas Altas</h3><ul><li>Presentación a ayuntamientos, Diputación y ADEVAG con datos de uso y votos</li><li>Primeros pueblos financiados tras el verano</li><li>Liga de pueblos, pasaporte y Día de Extremadura</li><li>Objetivo: 25–40 pueblos</li></ul></div>
+      <div class="phase"><span class="n">3</span><span class="when mono">2029 en adelante</span><h3>Los 388</h3><ul><li>Badajoz y Cáceres completas</li><li>Laboratorio urbano para municipios</li><li>Extremadura entera, abierta al mundo</li></ul></div>
+    </div>
+    <p class="disclaim mono">Calendario orientativo. Cada fase depende de la comunidad conseguida y de la financiación.</p>
+  </section>
+
+  <!-- DIARIO DE OBRA -->
+  <section id="diario" class="diary" aria-labelledby="t-diario">
+    <header>
+      <div><span class="kicker">Diario de obra</span><h2 id="t-diario" class="h2" style="margin-top:.8rem">Lo que hemos hecho <span class="serif">esta semana.</span></h2></div>
+      <p>Cada cambio en la web y en el juego queda a la vista, porque todo el código es abierto. Esto es lo último, sacado directamente de los repositorios.</p>
+    </header>
+    <ol class="entries" id="diary" aria-live="polite"><li class="muted">Cargando los últimos cambios…</li></ol>
+    <p class="more"><a class="btn" href="https://github.com/nestorguerra/388-pueblos/commits/main" target="_blank" rel="noopener" id="diary-all">Ver todos los cambios <span aria-hidden="true">↗</span></a></p>
+  </section>
+
+  <!-- AYUNTAMIENTOS -->
+  <section id="ayuntamientos" class="councils zocalo" aria-labelledby="t-ayto">
+    <div class="head">
+      <div><span class="kicker" style="color:var(--anil)">Para ayuntamientos</span><h2 id="t-ayto" class="h2" style="margin-top:.8rem">Tu pueblo, en el mapa del mundo.</h2></div>
+      <p>Tu pueblo ya está levantado en volumen con datos del Catastro, y cualquiera puede entrar a verlo. Despertarlo sirve para mucho más que jugar: documenta el patrimonio, ayuda a decidir el urbanismo, atrae visitas y devuelve al pueblo a quienes viven lejos.</p>
+    </div>
+    <div class="benefits">
+      <div><span class="mono">Patrimonio</span><h3>Memoria documentada</h3><p>Iglesias, ermitas, casas y calles registradas en 3D antes de que cambien o desaparezcan.</p></div>
+      <div><span class="mono">Urbanismo</span><h3>Decidir con el modelo</h3><p>Probar una obra, una peatonalización o un arbolado sobre el pueblo real y enseñarlo a los vecinos.</p></div>
+      <div><span class="mono">Reto demográfico</span><h3>Jóvenes y diáspora</h3><p>Un motivo para que los jóvenes se queden conectados y para que los que se fueron vuelvan, aunque sea en verano.</p></div>
+      <div><span class="mono">Turismo</span><h3>El pueblo, visible</h3><p>Una puerta de entrada a fiestas, rutas y producto local para gente que nunca habría encontrado el pueblo.</p></div>
+    </div>
+    <div class="tiers">
+      <article class="tier"><span class="mono">Servicio 1 · pago único</span><h3>Modela mi pueblo</h3><ul><li>Casco urbano completo, edificio a edificio, con su altura real</li><li>La iglesia, la plaza y el ayuntamiento, reconocibles a primera vista</li><li>El pueblo abierto en el mundo de 388 Pueblos, gratis para todos sus vecinos</li><li>Su ficha, su sello del pasaporte y su entrada al juego</li></ul><span class="price">De 500 a 2.000 € según el tamaño del municipio</span></article>
+      <article class="tier feat"><span class="mono">Servicio 2 · por modificación</span><h3>Planea en 3D</h3><ul><li>Modelamos una propuesta urbanística sobre el pueblo real: una plaza, una peatonalización, un arbolado, un edificio</li><li>Vista de antes y después, para enseñarla en un pleno o en la calle</li><li>Consulta a los vecinos dentro del mundo, con sus opiniones y votos en el panel</li></ul><span class="price">300 € por cada modificación</span></article>
+      <article class="tier"><span class="mono">Servicio 3 · cuota anual</span><h3>Panel municipal</h3><ul><li>Panel de control con estadísticas de visitas, jugadores y vecinos apuntados</li><li>Actividades y fiestas publicadas en el mundo, y avisos a los vecinos</li><li>Actualizaciones del modelo cuando cambia el pueblo</li><li>Indicadores de participación e informe anual</li></ul><span class="price">25 €/mes · 300 € al año</span></article>
+    </div>
+    <p class="mono" style="margin-top:1.2rem;color:#2a3048;line-height:1.7">Importes sin IVA. Cada servicio cabe en un contrato menor de servicios (artículo 118 de la Ley 9/2017 de Contratos del Sector Público): un pago fijo por modelar el pueblo y, si el ayuntamiento quiere, la cuota anual del panel y las modificaciones que encargue. Como el proyecto es de código abierto y el acceso es gratuito, lo que financia un ayuntamiento queda para todo el mundo.</p>
+    <div class="cta"><a class="btn primary" href="ayuntamientos.html">Ver la propuesta para ayuntamientos <span class="arr" aria-hidden="true">→</span></a><a class="btn" href="assets/dossier/388-pueblos-dossier-ayuntamientos.pdf" download>Descargar el dossier (PDF)</a><span class="mono" style="color:#2a3048">También para diputaciones, grupos de acción local y centros educativos</span></div>
+  </section>
+
+  <!-- COMUNIDAD -->
+  <section id="comunidad" class="community" aria-labelledby="t-com">
+    <div>
+      <span class="kicker">Comunidad</span>
+      <h2 id="t-com" class="h2" style="margin-top:.8rem">El pueblo, también <span class="serif">fuera del juego.</span></h2>
+      <p>En el Discord de 388 Pueblos se queda para jugar, se proponen ideas para cada pueblo y se sigue el diario de obra en directo. Un canal por comarca, moderación desde el primer día y normas claras pensadas para gente joven.</p>
+      <p class="cta"><a class="btn primary" id="discord" href="#comunidad" aria-disabled="true">Abrimos el Discord muy pronto</a></p>
+    </div>
+    <ul class="channels mono" aria-label="Algunos canales del Discord">
+      <li><b>#bienvenida</b><span>normas y primeros pasos</span></li>
+      <li><b>#plaza-mayor</b><span>charla general</span></li>
+      <li><b>#vegas-altas</b><span>un canal por comarca</span></li>
+      <li><b>#busco-partida</b><span>para jugar juntos</span></li>
+      <li><b>#ideas-para-mi-pueblo</b><span>lo que falta en tu pueblo</span></li>
+      <li><b>#diario-de-obra</b><span>cada cambio, en directo</span></li>
+    </ul>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section id="preguntas" class="faq" aria-labelledby="t-faq">
+    <div><span class="kicker">Preguntas</span><h2 id="t-faq" class="h2" style="margin-top:.8rem">Lo que más nos <span class="serif">preguntan.</span></h2></div>
+    <div class="qs">
+      <details><summary>¿Cuánto cuesta?</summary><p>Por ahora, todo es gratis. Entrar en los 388 pueblos y estar con otras personas lo seguirá siendo siempre; en el futuro podrá haber algún servicio o juego de pago dentro de un pueblo, junto a muchos gratuitos.</p></details>
+      <details><summary>¿Qué hace falta para que despierte mi pueblo?</summary><p>Vecinos y un ayuntamiento. Cada pueblo tiene su cola: cuando llega a 100 personas apuntadas, llevamos esos datos a su ayuntamiento para que lo encargue. Apúntate eligiendo tu pueblo y avisa a los tuyos.</p></details>
+      <details><summary>¿Dónde hablo con otros jugadores?</summary><p>En el Discord de 388 Pueblos, con un canal para cada comarca, el diario de obra y un espacio para proponer ideas. Lo encontrarás en la sección «Comunidad».</p></details>
+      <details><summary>¿Puedo jugar ya?</summary><p>Sí. Estamos en pruebas con lista de espera: te apuntas con tu email y entras al momento en la beta de Guareña.</p></details>
+      <details><summary>¿Puedo editar mi pueblo?</summary><p>Sí. 388 Pueblos es de código abierto: el código tiene licencia MIT y los pueblos y sus contenidos, CC BY-SA 4.0. En el repositorio explicamos cómo proponer cambios en tu pueblo. El objetivo es que también se pueda hacer sin saber programar.</p></details>
+      <details><summary>Soy de un ayuntamiento, ¿qué hacemos?</summary><p>Tu pueblo ya está levantado en automático. Despertarlo al detalle (plaza, iglesia, calles, misiones y fiestas) se hace con el ayuntamiento: mira los niveles de aquí arriba o pídenos una presentación.</p></details>
+      <details><summary>¿Qué hacéis con mis datos?</summary><p>Solo guardamos tu email y, si quieres, tu alias y tu pueblo, para avisarte del proyecto. Lo explicamos en la <a href="privacidad.html">política de privacidad</a>.</p></details>
+    </div>
+  </section>
+
+  <!-- ÚNETE -->
+  <section id="unete" class="join" aria-labelledby="t-unete">
+    <div>
+      <span class="kicker">Lista de espera · beta en pruebas</span>
+      <h2 id="t-unete" class="h2" style="margin-top:.8rem">Hazte <span class="serif">vecino</span> de los 388.</h2>
+      <p class="lead">Estamos en pruebas. Apúntate a la lista de espera y entra ya en la beta de Guareña; te avisaremos de las novedades y de cada pueblo que despierte. Entrar es y será gratis.</p>
+      <form id="form" novalidate>
+        <div class="two">
+          <div class="field"><label for="f-alias">Tu nombre o alias</label><input id="f-alias" type="text" maxlength="40" autocomplete="nickname" placeholder="Cómo quieres que te llamen"></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="para avisarte de la beta" required></div>
+        </div>
+        <div class="field"><label for="f-town">Tu pueblo</label><input id="f-town" type="text" list="towns" autocomplete="off" placeholder="Escribe y elige de la lista"><datalist id="towns"></datalist></div>
+        <div class="field"><span class="lab">Vienes como</span>
+          <div class="chips" role="group" aria-label="Perfil" id="roles">
+            <button class="chip" type="button" data-role="Jugador" aria-pressed="true">Jugador</button>
+            <button class="chip" type="button" data-role="Creador" aria-pressed="false">Creador</button>
+            <button class="chip" type="button" data-role="Desde fuera" aria-pressed="false">Extremeño fuera</button>
+            <button class="chip" type="button" data-role="Ayuntamiento" aria-pressed="false">Ayuntamiento</button>
+          </div>
+        </div>
+        <label class="check" for="f-age"><input id="f-age" type="checkbox"> Tengo 14 años o más. Si tengo menos, me apuntará mi madre, mi padre o mi tutor.</label>
+        <label class="check" for="f-ok"><input id="f-ok" type="checkbox"> He leído la <a href="privacidad.html">política de privacidad</a> y acepto que 388 Pueblos guarde estos datos solo para avisarme del proyecto.</label>
+        <input class="trap" id="f-web" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><button class="btn primary" type="submit">Apuntarme a la lista <span class="arr" aria-hidden="true">→</span></button><span class="formmsg" id="f-msg" role="status"></span></div>
+      </form>
+      <div class="queues" id="queues" hidden>
+        <p class="mono qt" id="q-total"></p>
+        <ol id="q-top"></ol>
+        <p class="hint">Cada pueblo despierta cuando llega a 100 vecinos apuntados: con esos datos vamos a su ayuntamiento.</p>
+      </div>
+    </div>
+    <div class="passport" id="passport" aria-label="Vista previa de tu pasaporte de vecino">
+      <div class="ph mono"><span>Pasaporte de vecino</span><span id="pp-no">Nº —</span></div>
+      <div class="pn"><span class="who" id="pp-who">Tu nombre</span><span class="town" id="pp-town">Tu pueblo</span></div>
+      <div class="pf mono"><span>INE <b id="pp-ine">—</b></span><span id="pp-ll">—</span><span>Sellos <b id="pp-st">0/388</b></span></div>
+      <div class="stamp" aria-hidden="true">Vecino<br>fundador<br>2026</div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="word display">388 <span class="serif">pueblos</span></div>
+  <div class="cols">
+    <div><p>Un proyecto de Ana Pérez Toledo. Hecho en Guareña, Badajoz, pueblo a pueblo.</p><p>Código abierto: el código con licencia MIT y los pueblos y contenidos con CC BY-SA 4.0. Los datos de terceros mantienen sus licencias.</p><p><a href="guarena.html?jugar">Jugar en Guareña →</a> · <a href="https://nestorguerra.github.io/calle-malfeitos/creditos.txt" target="_blank" rel="noopener">Créditos del juego ↗</a></p><p><a href="https://github.com/nestorguerra/388-pueblos" target="_blank" rel="noopener">Código en GitHub ↗</a> · <a href="privacidad.html">Privacidad</a> · <a href="legal.html">Aviso legal</a></p><span class="mono" style="color:var(--niebla-2);margin-top:.6rem">Síguenos</span><ul class="social" data-redes aria-label="388 Pueblos en redes sociales"></ul></div>
+    <div><span class="mono" style="color:var(--niebla-2)">Explora</span><ul><li><a href="#vuelo">El proyecto</a></li><li><a href="#los388">Mapa de los 388</a></li><li><a href="ayuntamientos.html">Para ayuntamientos</a></li><li><a href="#abierto">Abierto y gratis</a></li><li><a href="#diario">Diario de obra</a></li><li><a href="#comunidad">Comunidad en Discord</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#unete">Lista de espera</a></li><li><a href="en/index.html" hreflang="en" lang="en">English</a></li></ul></div>
+    <div><span class="mono" style="color:var(--niebla-2)">Datos abiertos</span><ul><li>Edificios: Dirección General del Catastro (INSPIRE)</li><li>Límites municipales: IGN, vía es-atlas</li><li>Población: INE, Padrón 2025, vía Wikidata</li><li>Ubicaciones: © colaboradores de OpenStreetMap</li></ul></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guareña · 388 Pueblos</title>
+<meta name="description" content="Pueblo 001 de 388: el gemelo digital de Guareña (Badajoz), construido edificio a edificio con datos del Catastro.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.8/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.8/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.2.8/400-italic.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="388 Pueblos">
+<meta property="og:title" content="Guareña · 388 Pueblos">
+<meta property="og:description" content="Pueblo 001 de 388: Guareña edificio a edificio. Apúntate y entra en la beta del juego.">
+<meta property="og:image" content="assets/logo/og-388pueblos.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070a14">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" hreflang="es" href="guarena.html">
+<link rel="alternate" hreflang="en" href="en/guarena.html">
+<link rel="stylesheet" href="css/pueblo.css">
+<link rel="stylesheet" href="css/juego.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
+<link rel="preload" href="data/guarena.json" as="fetch" crossorigin>
+</head>
+<body>
+<div class="loading relevo" id="loading"><img id="relevo" alt="" decoding="sync"></div>
+<script>(function () {
+  // La primera imagen, antes que nada: el último fotograma de la bajada de la portada (sessionStorage '388:relevo',
+  // si es de hace un momento) o, si se llega de otra parte, el cartel de Guareña desde ese mismo encuadre. Nunca una
+  // pantalla negra. Con ?jugar la imagen se sigue acercando despacio mientras se levanta la maqueta (una transición
+  // CSS: suave aunque la página esté ocupada); town-page.js recoge ese zoom y la cámara sigue desde ahí hasta el juego.
+  var box = document.getElementById('loading'), img = document.getElementById('relevo'), r = null;
+  try { r = JSON.parse(sessionStorage.getItem('388:relevo') || 'null'); sessionStorage.removeItem('388:relevo'); } catch (e) { /* sin relevo */ }
+  var fresh = !!(r && r.img && Date.now() - r.t < 30000);
+  box.style.background = fresh && r.mean ? r.mean : '#71543e';
+  img.src = fresh ? r.img : 'assets/guarena-inicio.jpg';
+  var jugar = /[?&]jugar\b/.test(location.search);
+  if (jugar) document.body.classList.add('jugando'); // (sin paneles: de la imagen se pasa al juego)
+  if (jugar) requestAnimationFrame(function () { requestAnimationFrame(function () { img.style.transition = 'transform 14s cubic-bezier(0.35, 0, 0.65, 1)'; img.style.transform = 'scale(1.4)'; }); });
+})();</script>
+<script>(function () {
+  // Con ?jugar el juego empieza a bajarse ya, debajo de todo y sin verse, mientras se levanta la maqueta y vuela la cámara (js/jugar.js lo recoge en window.__j388 y lo enseña al salir de la bruma)
+  if (!/[?&]jugar\b/.test(location.search) || window.claude) return;
+  var J = window.__j388 = { p: 0, descargado: false, obra: 0, listo: false, hola: false, aterriza: false };
+  var qs = new URLSearchParams(location.search), base = 'https://pueblos388.onrender.com/juego/?escena=guarena', lj = qs.get('juego');
+  if (lj && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(lj)) base = lj;
+  var u = new URL(base, location.href);
+  if (!u.searchParams.get('escena')) u.searchParams.set('escena', 'guarena');
+  u.searchParams.set('desde', '388');
+  if (qs.get('sonido') === '0') u.searchParams.set('sonido', '0');
+  var f = document.createElement('iframe'), o = u.origin;
+  f.className = 'game-frame'; f.title = 'Guareña, el juego'; f.allow = 'fullscreen; gamepad; autoplay; pointer-lock';
+  f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.src = u.href;
+  f.addEventListener('load', function () { J.cargado = performance.now(); }, { once: true });
+  addEventListener('message', function (e) {
+    var d = e.data;
+    if (e.source !== f.contentWindow || e.origin !== o || !d || typeof d.type !== 'string') return;
+    if (d.type === 'g388:hola') J.hola = true;
+    if (d.type === 'g388:progreso') { J.p = Math.max(J.p, +d.p || 0); if (d.descargado) J.descargado = true; }
+    if (d.type === 'g388:obra') J.obra = Math.max(J.obra, +d.p || 0);
+    if (d.type === 'g388:listo') J.listo = true;
+  });
+  J.iframe = f; J.montado = performance.now();
+  document.body.appendChild(f);
+})();</script>
+<canvas id="c" aria-label="Modelo 3D de Guareña. Arrastra para girar, rueda o pellizco para acercar."></canvas>
+<div id="labels"></div>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Volver a 388 Pueblos"><img src="assets/logo/logo-388.svg" alt="388 Pueblos" width="64" height="34"></a>
+  <div class="right">
+    <a class="btn" href="en/guarena.html" hreflang="en" lang="en">EN</a>
+    <a class="btn" href="index.html#los388">← Los 388</a>
+    <a class="btn primary" data-jugar href="https://pueblos388.onrender.com/juego/?escena=guarena" target="_blank" rel="noopener">Quiero jugar aquí</a>
+  </div>
+</header>
+
+<aside class="panel" aria-label="Guareña">
+  <section class="glass">
+    <span class="kicker">Pueblo 001 de 388 · 06060</span>
+    <h1>Guareña<small>Vegas Altas del Guadiana, Badajoz</small></h1>
+    <div class="facts">
+      <div><b>6665</b><span>Vecinos 2025</span></div>
+      <div><b>285 m</b><span>Altitud</span></div>
+      <div><b>283 km²</b><span>Término</span></div>
+    </div>
+    <p>Tierra de castúos, cuna de Luis Chamizo y de Eugenio Frutos, y uno de los yacimientos tartésicos más importantes de la península. Este es su gemelo digital, versión 0.1.</p>
+    <a class="btn primary big" data-jugar href="https://pueblos388.onrender.com/juego/?escena=guarena" target="_blank" rel="noopener" style="justify-self:start">Jugar en Guareña <span aria-hidden="true">→</span></a>
+    <div class="status mono"><span>Gemelo <b>v0.1</b></span><span><b id="n-parts">7.985</b> volúmenes</span><span>Catastro</span></div>
+  </section>
+
+  <section class="glass game" aria-labelledby="t-paseo">
+    <span class="kicker">El juego</span>
+    <h2 id="t-paseo">Pasea por Guareña</h2>
+    <p class="hint">El pueblo entero, con la iglesia de Santa María por fuera y por dentro. La cámara vuela desde aquí alrededor de la torre, entra en la bruma de la mañana y baja hasta la calle Malfeitos, y empiezas a jugar.</p>
+    <a class="btn primary big" data-jugar href="https://pueblos388.onrender.com/juego/?escena=guarena" target="_blank" rel="noopener">Pasear por el pueblo</a>
+    <div class="passbar mono" id="pass"><span>Tu pasaporte</span><span>…</span></div>
+  </section>
+
+  <section class="glass game" aria-labelledby="t-game">
+    <span class="kicker">Minijuego</span>
+    <h2 id="t-game">Encuentra los nidos de cigüeña</h2>
+    <div class="nests" id="nests" aria-live="polite"></div>
+    <p class="hint" id="hint">Gira el pueblo y busca los nidos sobre torres y tejados. Cada nido desbloquea una historia de Guareña.</p>
+  </section>
+
+  <section class="glass">
+    <span class="kicker">Lugares</span>
+    <div class="places" id="places"></div>
+    <div class="places"><button type="button" id="tur">Casas del Turuñuelo<span>Fuera del casco · próximamente</span></button></div>
+  </section>
+
+  <section class="glass">
+    <details>
+      <summary><span class="kicker">Calendario 2026</span></summary>
+      <div class="cal" style="margin-top:.8rem">
+        <div><span>13–17 feb</span><span>Carnaval</span></div>
+        <div><span>12–15 may</span><span>San Isidro, romería en el Pantano de San Roque</span></div>
+        <div><span>31 jul–1 ago</span><span>Desafío Castúo, Semana Juvenil</span></div>
+        <div><span>16–23 ago</span><span>Ferias y Fiestas de Agosto</span></div>
+        <div><span>11–14 sep</span><span>Fiestas del Cristo de las Aguas</span></div>
+        <div><span>oct–nov</span><span>Ruta del Melón</span></div>
+        <div><span>nov</span><span>Degusta el Miajón</span></div>
+      </div>
+      <p class="hint" style="margin-top:.7rem">En el juego, cada fiesta se celebrará a la vez que en el pueblo.</p>
+    </details>
+  </section>
+
+  <p class="mono" style="color:var(--niebla-2);padding:0 .3rem;line-height:1.7">Edificios: D. G. del Catastro (INSPIRE). Ubicaciones: © OpenStreetMap. Volumetría automática: no es cartografía oficial.</p>
+</aside>
+
+<aside class="card glass" id="card" hidden aria-live="polite">
+  <button class="x" type="button" id="card-x" aria-label="Cerrar">×</button>
+  <span class="kicker" id="card-k">Nido 1 de 9</span>
+  <h3 id="card-t"></h3>
+  <p id="card-p"></p>
+  <span class="src" id="card-s"></span>
+</aside>
+
+<div class="dock glass" role="group" aria-label="Hora del día">
+  <span class="lab mono">Luz</span>
+  <button class="btn" type="button" data-t="-1" aria-pressed="false">Mediodía</button>
+  <button class="btn" type="button" data-t="0" aria-pressed="true">Atardecer</button>
+  <button class="btn" type="button" data-t="1" aria-pressed="false">Noche</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+
+<script type="module" src="js/guarena.js"></script>
+</body>
+</html>
