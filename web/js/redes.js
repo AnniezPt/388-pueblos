@@ -1,6 +1,6 @@
 // Iconos de las redes de 388 Pueblos (TikTok, Instagram y Discord) en el pie de las páginas: <ul class="social"
 // data-redes>. Los perfiles están en config.js; mientras uno no exista, su icono sale atenuado y dice «muy pronto».
-import { TIKTOK_URL, INSTAGRAM_URL, DISCORD_URL } from './config.js';
+import { TIKTOK_URL, INSTAGRAM_URL, DISCORD_URL } from './config.js?v=20261128b';
 import { t, addTexts } from './i18n.js';
 
 addTexts({

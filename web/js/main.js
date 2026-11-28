@@ -2,9 +2,9 @@
 import { createLandingWorld } from './landing-world.js';
 import { readPassport } from './pasaporte.js';
 import { SHARED, loadVotes, sendVote, wake, loadSignupCounts } from './backend.js';
-import { META_DESPERTAR, DISCORD_URL } from './config.js';
+import { META_DESPERTAR, DISCORD_URL } from './config.js?v=20261128b';
 import { t, addTexts, lang, page, locale } from './i18n.js';
-import { initRedes } from './redes.js';
+import { initRedes } from './redes.js?v=20261128b';
 import { markListed, saveSignup, queueSignup } from './lista.js';
 import { getJSON, prerender } from './red.js';
 import { createPlay, canEmbed } from './jugar.js';
