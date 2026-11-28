@@ -1,14 +1,14 @@
 // Ajustes de despliegue de 388 Pueblos (lo único que hay que tocar al publicar).
 
 // Correo de contacto para privacidad y para ejercer derechos sobre los datos (se muestra en privacidad.html).
-export const CONTACTO = '';
+export const CONTACTO = '388pueblos@gmail.com';
 
 // Invitación al servidor de Discord de la comunidad (https://discord.gg/…). Vacía: el botón dice «muy pronto».
-export const DISCORD_URL = '';
+export const DISCORD_URL = 'https://discord.gg/fTVf4BzKN';
 
 // Perfiles de 388 Pueblos en redes sociales (iconos del pie de la web, junto al de Discord). Vacíos: «muy pronto».
-export const TIKTOK_URL = ''; // https://www.tiktok.com/@…
-export const INSTAGRAM_URL = ''; // https://www.instagram.com/…/
+export const TIKTOK_URL = 'https://www.tiktok.com/@388pueblos';
+export const INSTAGRAM_URL = 'https://www.instagram.com/388pueblos_/';
 
 // Vecinos apuntados que hacen falta para que un pueblo «despierte» (se modele al detalle y se abra al juego).
 export const META_DESPERTAR = 100;
