@@ -53,11 +53,11 @@
       <li><a href="#mundo">The world</a></li>
       <li><a href="#los388">The 388</a></li>
       <li><a href="#ayuntamientos">Town councils</a></li>
-      <li><a href="#unete">Waiting list</a></li>
+      <li><a href="https://anniezpt.github.io/388pueblos-inscripcion/">Waiting list</a></li>
       <li><a href="../index.html" hreflang="es" lang="es" aria-label="Versión en español">ES</a></li>
     </ul>
   </nav>
-  <a class="btn primary" href="guarena.html?jugar">Play <span class="arr" aria-hidden="true">→</span></a>
+  <a class="btn primary" href="https://anniezpt.github.io/388pueblos-inscripcion/">Waiting list <span class="arr" aria-hidden="true">→</span></a>
 </header>
 
 <div class="hud mono" aria-hidden="true">
@@ -73,7 +73,7 @@
     <div class="sub">
       <p>An open, free online world with all 388 municipalities of Extremadura. Get to know them, play and meet people. We’re starting with Guareña.</p>
       <div class="ctas">
-        <a class="btn primary" href="guarena.html?jugar">Play in Guareña <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn primary" href="https://anniezpt.github.io/388pueblos-inscripcion/">Join the waiting list <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn" href="#los388">See all 388</a>
         <span class="beta mono"><i></i>Beta in testing · waiting list · open source</span>
       </div>
@@ -350,58 +350,20 @@
       <details><summary>How much does it cost?</summary><p>For now, everything is free. Entering the 388 towns and spending time with other people will always stay free; in the future there may be some paid services or games inside a town, alongside many free ones.</p></details>
       <details><summary>What does it take to wake my town up?</summary><p>Residents and a town council. Each town has its own queue: when it reaches 100 people signed up, we take that data to its town council so it can commission the work. Sign up by choosing your town, and tell your friends and family.</p></details>
       <details><summary>Where can I talk to other players?</summary><p>On the 388 Pueblos Discord, with a channel for each district, the build log and a space to suggest ideas. You’ll find it in the “Community” section.</p></details>
-      <details><summary>Can I play now?</summary><p>Yes. We’re testing with a waiting list: sign up with your email and you get into the Guareña beta straight away.</p></details>
+      <details><summary>Can I play now?</summary><p>Join the waiting list to receive updates about the project.</p></details>
       <details><summary>Can I edit my town?</summary><p>Yes. 388 Pueblos is open source: the code is licensed under MIT, and the towns and their content under CC BY-SA 4.0. In the repository we explain how to propose changes to your town. The goal is for you to be able to do it without knowing how to code, too.</p></details>
       <details><summary>I’m from a town council. What do we do?</summary><p>Your town is already built automatically. Waking it up in detail (square, church, streets, quests and festivals) is done together with the town council: look at the options above or ask us for a presentation.</p></details>
       <details><summary>What do you do with my data?</summary><p>We only store your email and, if you want, your alias and your town, to keep you posted about the project. We explain it in the <a href="privacy.html">privacy policy</a>.</p></details>
     </div>
   </section>
 
-  <!-- JOIN -->
-  <section id="unete" class="join" aria-labelledby="t-unete">
-    <div>
-      <span class="kicker">Waiting list · beta in testing</span>
-      <h2 id="t-unete" class="h2" style="margin-top:.8rem">Become a <span class="serif">resident</span> of the 388.</h2>
-      <p class="lead">We’re testing. Join the waiting list and get into the Guareña beta right now; we’ll let you know about news and about every town that wakes up. Getting in is free and always will be.</p>
-      <form id="form" novalidate>
-        <div class="two">
-          <div class="field"><label for="f-alias">Your name or alias</label><input id="f-alias" type="text" maxlength="40" autocomplete="nickname" placeholder="What should we call you?"></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="so we can tell you about the beta" required></div>
-        </div>
-        <div class="field"><label for="f-town">Your town</label><input id="f-town" type="text" list="towns" autocomplete="off" placeholder="Type and pick from the list"><datalist id="towns"></datalist></div>
-        <div class="field"><span class="lab">You’re joining as</span>
-          <div class="chips" role="group" aria-label="Profile" id="roles">
-            <button class="chip" type="button" data-role="Jugador" aria-pressed="true">Player</button>
-            <button class="chip" type="button" data-role="Creador" aria-pressed="false">Creator</button>
-            <button class="chip" type="button" data-role="Desde fuera" aria-pressed="false">Extremaduran abroad</button>
-            <button class="chip" type="button" data-role="Ayuntamiento" aria-pressed="false">Town council</button>
-          </div>
-        </div>
-        <label class="check" for="f-age"><input id="f-age" type="checkbox"> I’m 14 or older. If I’m younger, my mum, dad or guardian will sign me up.</label>
-        <label class="check" for="f-ok"><input id="f-ok" type="checkbox"> I’ve read the <a href="privacy.html">privacy policy</a> and agree that 388 Pueblos may store this data only to keep me posted about the project.</label>
-        <input class="trap" id="f-web" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><button class="btn primary" type="submit">Join the list <span class="arr" aria-hidden="true">→</span></button><span class="formmsg" id="f-msg" role="status"></span></div>
-      </form>
-      <div class="queues" id="queues" hidden>
-        <p class="mono qt" id="q-total"></p>
-        <ol id="q-top"></ol>
-        <p class="hint">Each town wakes up when 100 locals have signed up: we take those numbers to its town council.</p>
-      </div>
-    </div>
-    <div class="passport" id="passport" aria-label="Preview of your resident passport">
-      <div class="ph mono"><span>Resident passport</span><span id="pp-no">No. —</span></div>
-      <div class="pn"><span class="who" id="pp-who">Your name</span><span class="town" id="pp-town">Your town</span></div>
-      <div class="pf mono"><span>INE <b id="pp-ine">—</b></span><span id="pp-ll">—</span><span>Stamps <b id="pp-st">0/388</b></span></div>
-      <div class="stamp" aria-hidden="true">Founding<br>resident<br>2026</div>
-    </div>
-  </section>
 </main>
 
 <footer class="foot">
   <div class="word display">388 <span class="serif">pueblos</span></div>
   <div class="cols">
-    <div><p>A project by Ana Pérez Toledo. Made in Guareña, Badajoz, town by town.</p><p>Open source: the code under the MIT licence, and the towns and content under CC BY-SA 4.0. Third-party data keeps its own licences.</p><p><a href="guarena.html?jugar">Play in Guareña →</a> · <a href="https://nestorguerra.github.io/calle-malfeitos/creditos.txt" target="_blank" rel="noopener">Game credits ↗</a></p><p><a href="https://github.com/nestorguerra/388-pueblos" target="_blank" rel="noopener">Code on GitHub ↗</a> · <a href="privacy.html">Privacy</a> · <a href="legal.html">Legal notice</a></p><span class="mono" style="color:var(--niebla-2);margin-top:.6rem">Follow us</span><ul class="social" data-redes aria-label="388 Pueblos on social media"></ul></div>
-    <div><span class="mono" style="color:var(--niebla-2)">Explore</span><ul><li><a href="#vuelo">The project</a></li><li><a href="#los388">Map of the 388</a></li><li><a href="../ayuntamientos.html" hreflang="es">For town councils</a></li><li><a href="#abierto">Open and free</a></li><li><a href="#diario">Build log</a></li><li><a href="#comunidad">Community on Discord</a></li><li><a href="#preguntas">Questions</a></li><li><a href="#unete">Waiting list</a></li><li><a href="../index.html" hreflang="es" lang="es">Español</a></li></ul></div>
+    <div><p>A project by Ana Pérez Toledo. Made in Guareña, Badajoz, town by town.</p><p>Open source: the code under the MIT licence, and the towns and content under CC BY-SA 4.0. Third-party data keeps its own licences.</p><p><a href="https://anniezpt.github.io/388pueblos-inscripcion/">Join the waiting list →</a> · <a href="https://nestorguerra.github.io/calle-malfeitos/creditos.txt" target="_blank" rel="noopener">Game credits ↗</a></p><p><a href="https://github.com/nestorguerra/388-pueblos" target="_blank" rel="noopener">Code on GitHub ↗</a> · <a href="privacy.html">Privacy</a> · <a href="legal.html">Legal notice</a></p><span class="mono" style="color:var(--niebla-2);margin-top:.6rem">Follow us</span><ul class="social" data-redes aria-label="388 Pueblos on social media"></ul></div>
+    <div><span class="mono" style="color:var(--niebla-2)">Explore</span><ul><li><a href="#vuelo">The project</a></li><li><a href="#los388">Map of the 388</a></li><li><a href="../ayuntamientos.html" hreflang="es">For town councils</a></li><li><a href="#abierto">Open and free</a></li><li><a href="#diario">Build log</a></li><li><a href="#comunidad">Community on Discord</a></li><li><a href="#preguntas">Questions</a></li><li><a href="https://anniezpt.github.io/388pueblos-inscripcion/">Waiting list</a></li><li><a href="../index.html" hreflang="es" lang="es">Español</a></li></ul></div>
     <div><span class="mono" style="color:var(--niebla-2)">Open data</span><ul><li>Buildings: Dirección General del Catastro (INSPIRE)</li><li>Municipal boundaries: IGN, via es-atlas</li><li>Population: INE, 2025 population register, via Wikidata</li><li>Locations: © OpenStreetMap contributors</li></ul></div>
   </div>
 </footer>
@@ -409,5 +371,5 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script type="module" src="../js/main.js"></script>
+<script type="module" src="../js/main.js?v=20261128b"></script>
 </body></html>
