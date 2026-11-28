@@ -153,7 +153,7 @@ addEventListener('hashchange', () => location.reload());
 
   // la cola del pueblo: cuántos vecinos se han apuntado y cuántos faltan para que despierte
   const join = $('#q-join');
-  if (join) { join.href = page(`index.html?pueblo=${ine}#unete`); join.textContent = t('cola.apuntate', { name: m.n }); }
+  if (join) { join.href = 'https://anniezpt.github.io/388pueblos-inscripcion/'; join.textContent = t('cola.apuntate', { name: m.n }); }
   if (!c?.use && SHARED) {
     loadSignupCounts().then((cnt) => {
       const box = $('#q-box');

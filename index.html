@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>388 Pueblos · el mundo online de los 388 pueblos de Extremadura</title>
 <meta name="description" content="388 Pueblos es un mundo online, abierto y gratuito, con los 388 municipios de Extremadura construidos con datos reales. Proyecto de código abierto. Empezamos por Guareña: apúntate y juega.">
 <meta name="theme-color" content="#070a14">
@@ -51,11 +52,11 @@
       <li><a href="#mundo">El mundo</a></li>
       <li><a href="#los388">Los 388</a></li>
       <li><a href="#ayuntamientos">Ayuntamientos</a></li>
-      <li><a href="#unete">Lista de espera</a></li>
+      <li><a href="https://anniezpt.github.io/388pueblos-inscripcion/">Lista de espera</a></li>
       <li><a href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a></li>
     </ul>
   </nav>
-  <a class="btn primary" href="guarena.html?jugar">Jugar <span class="arr" aria-hidden="true">→</span></a>
+  <a class="btn primary" href="https://anniezpt.github.io/388pueblos-inscripcion/">Lista de espera <span class="arr" aria-hidden="true">→</span></a>
 </header>
 
 <div class="hud mono" aria-hidden="true">
@@ -71,7 +72,7 @@
     <div class="sub">
       <p>Un mundo online, abierto y gratuito, con los 388 municipios de Extremadura para conocerlos, jugar y encontrarse. Empezamos por Guareña.</p>
       <div class="ctas">
-        <a class="btn primary" href="guarena.html?jugar">Jugar en Guareña <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn primary" href="https://anniezpt.github.io/388pueblos-inscripcion/">Apúntate a la lista de espera <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn" href="#los388">Ver los 388</a>
         <span class="beta mono"><i></i>Beta en pruebas · lista de espera · código abierto</span>
       </div>
@@ -348,58 +349,20 @@
       <details><summary>¿Cuánto cuesta?</summary><p>Por ahora, todo es gratis. Entrar en los 388 pueblos y estar con otras personas lo seguirá siendo siempre; en el futuro podrá haber algún servicio o juego de pago dentro de un pueblo, junto a muchos gratuitos.</p></details>
       <details><summary>¿Qué hace falta para que despierte mi pueblo?</summary><p>Vecinos y un ayuntamiento. Cada pueblo tiene su cola: cuando llega a 100 personas apuntadas, llevamos esos datos a su ayuntamiento para que lo encargue. Apúntate eligiendo tu pueblo y avisa a los tuyos.</p></details>
       <details><summary>¿Dónde hablo con otros jugadores?</summary><p>En el Discord de 388 Pueblos, con un canal para cada comarca, el diario de obra y un espacio para proponer ideas. Lo encontrarás en la sección «Comunidad».</p></details>
-      <details><summary>¿Puedo jugar ya?</summary><p>Sí. Estamos en pruebas con lista de espera: te apuntas con tu email y entras al momento en la beta de Guareña.</p></details>
+      <details><summary>¿Cómo puedo apuntarme?</summary><p>Puedes apuntarte en la <a href="https://anniezpt.github.io/388pueblos-inscripcion/">lista de espera</a> para recibir novedades del proyecto.</p></details>
       <details><summary>¿Puedo editar mi pueblo?</summary><p>Sí. 388 Pueblos es de código abierto: el código tiene licencia MIT y los pueblos y sus contenidos, CC BY-SA 4.0. En el repositorio explicamos cómo proponer cambios en tu pueblo. El objetivo es que también se pueda hacer sin saber programar.</p></details>
       <details><summary>Soy de un ayuntamiento, ¿qué hacemos?</summary><p>Tu pueblo ya está levantado en automático. Despertarlo al detalle (plaza, iglesia, calles, misiones y fiestas) se hace con el ayuntamiento: mira los niveles de aquí arriba o pídenos una presentación.</p></details>
       <details><summary>¿Qué hacéis con mis datos?</summary><p>Solo guardamos tu email y, si quieres, tu alias y tu pueblo, para avisarte del proyecto. Lo explicamos en la <a href="privacidad.html">política de privacidad</a>.</p></details>
     </div>
   </section>
 
-  <!-- ÚNETE -->
-  <section id="unete" class="join" aria-labelledby="t-unete">
-    <div>
-      <span class="kicker">Lista de espera · beta en pruebas</span>
-      <h2 id="t-unete" class="h2" style="margin-top:.8rem">Hazte <span class="serif">vecino</span> de los 388.</h2>
-      <p class="lead">Estamos en pruebas. Apúntate a la lista de espera y entra ya en la beta de Guareña; te avisaremos de las novedades y de cada pueblo que despierte. Entrar es y será gratis.</p>
-      <form id="form" novalidate>
-        <div class="two">
-          <div class="field"><label for="f-alias">Tu nombre o alias</label><input id="f-alias" type="text" maxlength="40" autocomplete="nickname" placeholder="Cómo quieres que te llamen"></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="para avisarte de la beta" required></div>
-        </div>
-        <div class="field"><label for="f-town">Tu pueblo</label><input id="f-town" type="text" list="towns" autocomplete="off" placeholder="Escribe y elige de la lista"><datalist id="towns"></datalist></div>
-        <div class="field"><span class="lab">Vienes como</span>
-          <div class="chips" role="group" aria-label="Perfil" id="roles">
-            <button class="chip" type="button" data-role="Jugador" aria-pressed="true">Jugador</button>
-            <button class="chip" type="button" data-role="Creador" aria-pressed="false">Creador</button>
-            <button class="chip" type="button" data-role="Desde fuera" aria-pressed="false">Extremeño fuera</button>
-            <button class="chip" type="button" data-role="Ayuntamiento" aria-pressed="false">Ayuntamiento</button>
-          </div>
-        </div>
-        <label class="check" for="f-age"><input id="f-age" type="checkbox"> Tengo 14 años o más. Si tengo menos, me apuntará mi madre, mi padre o mi tutor.</label>
-        <label class="check" for="f-ok"><input id="f-ok" type="checkbox"> He leído la <a href="privacidad.html">política de privacidad</a> y acepto que 388 Pueblos guarde estos datos solo para avisarme del proyecto.</label>
-        <input class="trap" id="f-web" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><button class="btn primary" type="submit">Apuntarme a la lista <span class="arr" aria-hidden="true">→</span></button><span class="formmsg" id="f-msg" role="status"></span></div>
-      </form>
-      <div class="queues" id="queues" hidden>
-        <p class="mono qt" id="q-total"></p>
-        <ol id="q-top"></ol>
-        <p class="hint">Cada pueblo despierta cuando llega a 100 vecinos apuntados: con esos datos vamos a su ayuntamiento.</p>
-      </div>
-    </div>
-    <div class="passport" id="passport" aria-label="Vista previa de tu pasaporte de vecino">
-      <div class="ph mono"><span>Pasaporte de vecino</span><span id="pp-no">Nº —</span></div>
-      <div class="pn"><span class="who" id="pp-who">Tu nombre</span><span class="town" id="pp-town">Tu pueblo</span></div>
-      <div class="pf mono"><span>INE <b id="pp-ine">—</b></span><span id="pp-ll">—</span><span>Sellos <b id="pp-st">0/388</b></span></div>
-      <div class="stamp" aria-hidden="true">Vecino<br>fundador<br>2026</div>
-    </div>
-  </section>
 </main>
 
 <footer class="foot">
   <div class="word display">388 <span class="serif">pueblos</span></div>
   <div class="cols">
-    <div><p>Un proyecto de Ana Pérez Toledo. Hecho en Guareña, Badajoz, pueblo a pueblo.</p><p>Código abierto: el código con licencia MIT y los pueblos y contenidos con CC BY-SA 4.0. Los datos de terceros mantienen sus licencias.</p><p><a href="guarena.html?jugar">Jugar en Guareña →</a> · <a href="https://nestorguerra.github.io/calle-malfeitos/creditos.txt" target="_blank" rel="noopener">Créditos del juego ↗</a></p><p><a href="https://github.com/nestorguerra/388-pueblos" target="_blank" rel="noopener">Código en GitHub ↗</a> · <a href="privacidad.html">Privacidad</a> · <a href="legal.html">Aviso legal</a></p><span class="mono" style="color:var(--niebla-2);margin-top:.6rem">Síguenos</span><ul class="social" data-redes aria-label="388 Pueblos en redes sociales"></ul></div>
-    <div><span class="mono" style="color:var(--niebla-2)">Explora</span><ul><li><a href="#vuelo">El proyecto</a></li><li><a href="#los388">Mapa de los 388</a></li><li><a href="ayuntamientos.html">Para ayuntamientos</a></li><li><a href="#abierto">Abierto y gratis</a></li><li><a href="#diario">Diario de obra</a></li><li><a href="#comunidad">Comunidad en Discord</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#unete">Lista de espera</a></li><li><a href="en/index.html" hreflang="en" lang="en">English</a></li></ul></div>
+    <div><p>Un proyecto de Ana Pérez Toledo. Hecho en Guareña, Badajoz, pueblo a pueblo.</p><p>Código abierto: el código con licencia MIT y los pueblos y contenidos con CC BY-SA 4.0. Los datos de terceros mantienen sus licencias.</p><p><a href="https://anniezpt.github.io/388pueblos-inscripcion/">Lista de espera →</a> · <a href="https://nestorguerra.github.io/calle-malfeitos/creditos.txt" target="_blank" rel="noopener">Créditos del juego ↗</a></p><p><a href="https://github.com/nestorguerra/388-pueblos" target="_blank" rel="noopener">Código en GitHub ↗</a> · <a href="privacidad.html">Privacidad</a> · <a href="legal.html">Aviso legal</a></p><span class="mono" style="color:var(--niebla-2);margin-top:.6rem">Síguenos</span><ul class="social" data-redes aria-label="388 Pueblos en redes sociales"></ul></div>
+    <div><span class="mono" style="color:var(--niebla-2)">Explora</span><ul><li><a href="#vuelo">El proyecto</a></li><li><a href="#los388">Mapa de los 388</a></li><li><a href="ayuntamientos.html">Para ayuntamientos</a></li><li><a href="#abierto">Abierto y gratis</a></li><li><a href="#diario">Diario de obra</a></li><li><a href="#comunidad">Comunidad en Discord</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="https://anniezpt.github.io/388pueblos-inscripcion/">Lista de espera</a></li><li><a href="en/index.html" hreflang="en" lang="en">English</a></li></ul></div>
     <div><span class="mono" style="color:var(--niebla-2)">Datos abiertos</span><ul><li>Edificios: Dirección General del Catastro (INSPIRE)</li><li>Límites municipales: IGN, vía es-atlas</li><li>Población: INE, Padrón 2025, vía Wikidata</li><li>Ubicaciones: © colaboradores de OpenStreetMap</li></ul></div>
   </div>
 </footer>
