@@ -1,7 +1,7 @@
 // 388 Pueblos — landing: scroll, interfaz y mapa de los 388.
 import { createLandingWorld } from './landing-world.js';
 import { readPassport } from './pasaporte.js';
-import { SHARED, loadVotes, sendVote, wake, loadSignupCounts } from './backend.js';
+import { SHARED, loadVotes, sendVote, wake, loadSignupCounts } from './backend.js?v=20261128c';
 import { META_DESPERTAR, DISCORD_URL } from './config.js?v=20261128b';
 import { t, addTexts, lang, page, locale } from './i18n.js';
 import { initRedes } from './redes.js?v=20261128b';
@@ -639,11 +639,11 @@ function renderVotes() {
 }
 async function castVote(id) {
   const prev = myVote;
-  myVote = id;
-  try { localStorage.setItem(LS, id); } catch {}
   if (db && uid) {
     try {
       await db.doc(`votos/${uid}`).set({ pueblo: id, t: Date.now() });
+      myVote = id;
+      try { localStorage.setItem(LS, id); } catch {}
       return; // la suscripción actualizará el recuento
     } catch (err) {
       console.warn('voto no guardado en la base compartida', err?.code);
@@ -652,13 +652,19 @@ async function castVote(id) {
   if (SHARED) {
     try {
       await sendVote(id);
+      myVote = id;
+      try { localStorage.setItem(LS, id); } catch {}
       votes = (await loadVotes()) || votes;
       renderVotes();
       return;
     } catch (err) {
       console.warn('voto no guardado', err?.message);
+      alert(document.documentElement.lang === 'en' ? 'Your vote could not be saved. Please try again.' : 'No hemos podido guardar tu voto. Inténtalo de nuevo.');
+      return;
     }
   }
+  myVote = id;
+  try { localStorage.setItem(LS, id); } catch {}
   // respaldo local: solo cuenta en este navegador
   if (prev && votes[prev]) votes[prev]--;
   votes[id] = (votes[id] || 0) + 1;

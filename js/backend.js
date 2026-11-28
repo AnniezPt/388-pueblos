@@ -4,7 +4,18 @@
 // (Antes había una tercera, una hoja de Google Sheets: quitada, nada del producto pasa por Google.)
 // El pasaporte vive en el propio dispositivo (pasaporte.js).
 export const SERVER = typeof window !== 'undefined' && window.P388 && window.P388.api ? window.P388.api : null;
-export const SHARED = !!SERVER;
+const SUPABASE = 'https://iugawhfkiteexaodwhiu.supabase.co';
+const PUBLIC_KEY = 'sb_publishable_BUxM8TmPECxewOAU_CEugw_ha560Kn1';
+export const SHARED = !!SERVER || !!SUPABASE;
+
+async function voteRpc(name, body) {
+  const r = await fetch(`${SUPABASE}/rest/v1/rpc/${name}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', apikey: PUBLIC_KEY },
+    body: JSON.stringify(body), signal: limit(20000),
+  });
+  if (!r.ok) throw new Error(`Votos: ${r.status}`);
+  return r.status === 204 ? null : r.json();
+}
 
 export function deviceId() {
   let id = null;
@@ -37,7 +48,8 @@ export async function apiPost(path, body) {
 // Recuento de votos por pueblo, {INE: n}
 export async function loadVotes() {
   if (SERVER) return apiGet('/votos');
-  return null;
+  const rows = await voteRpc('recuento_votos_388', {});
+  return Object.fromEntries(rows.map(({ pueblo, total }) => [pueblo, Number(total)]));
 }
 
 // Apuntados a la lista de espera por pueblo, {pueblos: {INE: n}, total} (solo números)
@@ -49,7 +61,7 @@ export async function loadSignupCounts() {
 // Un voto por dispositivo (cambiarlo mueve el voto)
 export async function sendVote(pueblo) {
   if (SERVER) return apiPost('/votos', { device: deviceId(), pueblo });
-  throw new Error('sin almacén compartido');
+  return voteRpc('guardar_voto_388', { p_device: deviceId(), p_pueblo: pueblo });
 }
 
 // Inscripción en la lista de espera (el email nunca se puede volver a leer desde la web)

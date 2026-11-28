@@ -1,6 +1,6 @@
 // Cualquiera de los 388: pueblo.html#<código INE>. Guareña tiene su propia página.
 import { createTownPage, townError } from './town-page.js';
-import { SHARED, loadVotes, sendVote, wake, loadSignupCounts } from './backend.js';
+import { SHARED, loadVotes, sendVote, wake, loadSignupCounts } from './backend.js?v=20261128c';
 import { META_DESPERTAR } from './config.js';
 import { t, page, addTexts, locale } from './i18n.js';
 import { loadContenido } from './contenido.js';
@@ -180,14 +180,15 @@ addEventListener('hashchange', () => location.reload());
     }).catch(() => {});
   }
   vBtn.addEventListener('click', async () => {
-    mine = ine;
-    try { localStorage.setItem('388p:voto', ine); } catch {}
     if (db && uid) {
-      try { await db.doc(`votos/${uid}`).set({ pueblo: ine, t: Date.now() }); return; } catch {}
+      try { await db.doc(`votos/${uid}`).set({ pueblo: ine, t: Date.now() }); mine = ine; localStorage.setItem('388p:voto', ine); return; } catch {}
     }
     if (!c?.use && SHARED) {
-      try { await sendVote(ine); await loadShared(); return; } catch {}
+      try { await sendVote(ine); mine = ine; try { localStorage.setItem('388p:voto', ine); } catch {} await loadShared(); return; }
+      catch { $('#v-note').textContent = document.documentElement.lang === 'en' ? 'Your vote could not be saved. Please try again.' : 'No hemos podido guardar tu voto. Inténtalo de nuevo.'; return; }
     }
+    mine = ine;
+    try { localStorage.setItem('388p:voto', ine); } catch {}
     render(1);
     $('#v-note').textContent = t('p.votoLocal');
   });
