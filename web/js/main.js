@@ -389,7 +389,7 @@ function initScroll() {
 
   // HUD de sección
   const secs = [
-    ...['inicio', 'vuelo', 'manifiesto', 'origen', 'mundo', 'juego', 'los388', 'ruta', 'diario', 'ayuntamientos', 'comunidad', 'unete'].map((k) => [`#${k}`, t(`sec.${k}`)]),
+    ...['inicio', 'vuelo', 'manifiesto', 'origen', 'mundo', 'juego', 'los388', 'ruta', 'diario', 'ayuntamientos', 'comunidad'].map((k) => [`#${k}`, t(`sec.${k}`)]),
   ];
   for (const [sel, label] of secs) {
     ScrollTrigger.create({ trigger: sel, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => { if (s.isActive) $('#hud-sec').textContent = label; } });
@@ -531,7 +531,7 @@ function selectMuni(i, { fly = false } = {}) {
   acts.innerHTML = '';
   if (home) {
     $('#s-note').textContent = t('note.home');
-    acts.innerHTML = `<a class="btn primary" href="${page('guarena.html?jugar')}">${t('a.jugar')} <span class="arr" aria-hidden="true">→</span></a><a class="btn" href="${page('guarena.html')}">${t('a.gemelo')}</a>`;
+    acts.innerHTML = `<a class="btn primary" href="https://anniezpt.github.io/388pueblos-inscripcion/">Lista de espera <span class="arr" aria-hidden="true">→</span></a><a class="btn" href="${page('guarena.html')}">${t('a.gemelo')}</a>`;
   } else {
     const n = votes[m.id] || 0;
     const mine = myVote === m.id;
@@ -544,9 +544,8 @@ function selectMuni(i, { fly = false } = {}) {
     b.addEventListener('click', () => castVote(m.id));
     const j = document.createElement('a');
     j.className = 'btn';
-    j.href = '#unete';
+    j.href = 'https://anniezpt.github.io/388pueblos-inscripcion/';
     j.textContent = t('cola.apuntate', { name: m.n });
-    j.addEventListener('click', () => { $('#f-town').value = m.n; updatePassport(); });
     const v = document.createElement('a');
     v.className = 'btn';
     v.href = page(`pueblo.html#${m.id}`);
@@ -874,6 +873,7 @@ function updatePassport() {
   $('#pp-ll').textContent = m ? `${m.ll[0].toFixed(3)}°N ${Math.abs(m.ll[1]).toFixed(3)}°W` : '—';
 }
 function initForm() {
+  if (!$('#form')) return;
   $('#towns').innerHTML = [...munis].sort((a, b) => a.n.localeCompare(b.n, 'es')).map((m) => `<option value="${m.n}"></option>`).join('');
   for (const b of $$('#roles [data-role]')) b.addEventListener('click', () => setRole(b.dataset.role));
   $('#f-alias').addEventListener('input', updatePassport);
