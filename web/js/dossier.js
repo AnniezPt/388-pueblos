@@ -64,7 +64,7 @@ $('#provider').innerHTML = [
   set('town-title', `${m.n} hoy`);
   set('pop', `${habitantes(m.p || 0)} (padrón ${m.py || 2025})`);
   set('chg', m.p0 ? `${pct.format(((m.p - m.p0) / m.p0) * 100).replace('-', '−')} % (de ${habitantes(m.p0)} a ${habitantes(m.p)})` : '—');
-  set('url', m.id === '06060' ? 'pueblos388.onrender.com/guarena.html' : `pueblos388.onrender.com/pueblo.html#${m.id}`);
+  set('url', m.id === '06060' ? 'anniezpt.github.io/388-pueblos/guarena.html' : `anniezpt.github.io/388-pueblos/pueblo.html#${m.id}`);
   try {
     const d = await getJSON(m.id === '06060' ? 'data/guarena.json' : `data/pueblos/${m.id}.json`, { retries: 1 });
     set('parts', `${habitantes(d.parts.length)} volúmenes del Catastro`);
