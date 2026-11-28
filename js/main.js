@@ -89,13 +89,6 @@ gsap.ticker.add(ldTick);
 
 // ---------------- scroll suave ----------------
 let lenis = null;
-if (!reduced && window.Lenis) {
-  lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 1, touchMultiplier: 1.2 });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
-  lenis.stop();
-}
 const scrollToEl = (el, opts = {}) => {
   if (!el) return;
   if (lenis) lenis.scrollTo(el, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4), ...opts });
@@ -797,6 +790,7 @@ async function initData() {
 
 // ---------------- presencia en la sala general y pasaporte ----------------
 async function initLive() {
+  if (!$('#pp-st')) return;
   const r = await readPassport();
   if (!r) return;
   $('#pp-st').textContent = `${r.count}/388`;
