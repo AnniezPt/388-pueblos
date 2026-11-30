@@ -547,6 +547,11 @@ function selectMuni(i, { fly = false } = {}) {
   }
   sheet.hidden = false;
   gsap.fromTo(sheet, { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out' });
+  // En móvil la ficha queda bajo la búsqueda; llévala a la vista al elegir un pueblo.
+  if (matchMedia('(max-width: 860px)').matches) {
+    document.activeElement?.blur();
+    scrollToEl(sheet, { offset: -85, duration: reduced ? 0 : 0.7 });
+  }
 }
 function closeSheet(resetCam = true) {
   sheet.hidden = true;

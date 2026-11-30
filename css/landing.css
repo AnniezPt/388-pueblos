@@ -285,7 +285,14 @@ section { position: relative; }
 @media (max-width: 860px) {
   .mapsec { height: auto; }
   .mapsec .stick { position: relative; height: auto; min-height: 100svh; display: grid; align-content: end; padding: 60vh var(--gutter) 2rem; gap: 1rem; }
-  .mapsec .panel { position: relative; left: auto; top: auto; bottom: auto; width: 100%; }
+  .mapsec .panel { display: contents; }
+  .mapsec .panel .box { pointer-events: auto; }
+  .mapsec .panel .box:first-child { order: 1; }
+  .mapsec .sheet { order: 2; scroll-margin-top: 85px; }
+  .mapsec .panel .box:not(:first-child) { order: 3; }
+  .mapsec .panel .muted { color: #c0c8dd; font-size: 1rem; line-height: 1.5; }
+  .mapsec .chip { min-height: 44px; font-size: 0.75rem; }
+  .mapsec .sugg li button { min-height: 44px; align-items: center; }
   .mapsec .sheet { position: relative; right: auto; top: auto; width: 100%; }
   .mapsec .mapcta { position: relative; left: auto; bottom: auto; transform: none; justify-self: start; }
   .rankbox { display: none !important; }
